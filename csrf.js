@@ -13,7 +13,13 @@ function ensureToken(req) {
 
 function verifyToken(req, res, next) {
   const sent = req.body && req.body._csrf;
-  if (!sent || sent !== req.session.csrfToken) {
+  const expected = req.session.csrfToken;
+  // Vergleich in konstanter Zeit, damit sich das Token nicht über
+  // Antwortzeiten erraten lässt.
+  const ok = typeof sent === 'string' && typeof expected === 'string' &&
+    sent.length === expected.length &&
+    crypto.timingSafeEqual(Buffer.from(sent), Buffer.from(expected));
+  if (!ok) {
     return res.status(403).send('Ungültige Anfrage (CSRF-Token fehlt oder abgelaufen). Bitte Seite neu laden und erneut versuchen.');
   }
   next();

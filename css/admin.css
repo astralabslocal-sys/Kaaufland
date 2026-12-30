@@ -27,14 +27,17 @@
 
 .password-field{position:relative;}
 .password-field input{padding-right:2.5rem;}
-.password-toggle{
+/* Höher spezifisch als ".auth-card button" (das sonst width:100%/margin-top
+   auf jeden Button in der Karte legt, auch auf dieses Icon) - deshalb hier
+   über den Eltern-Selektor ".password-field" erzwungen statt nur ".password-toggle". */
+.password-field .password-toggle{
   position:absolute;top:50%;right:.55rem;transform:translateY(-50%);
   display:flex;align-items:center;justify-content:center;
-  width:1.9rem;height:1.9rem;padding:0;border:none;background:transparent;
+  width:1.9rem;height:1.9rem;padding:0;margin:0;border:none;background:transparent;
   color:var(--ink-faint);cursor:pointer;border-radius:6px;
 }
-.password-toggle:hover{color:var(--ink);}
-.password-toggle:focus-visible{outline:2px solid var(--teal);outline-offset:1px;}
+.password-field .password-toggle:hover{color:var(--ink);}
+.password-field .password-toggle:focus-visible{outline:2px solid var(--teal);outline-offset:1px;}
 
 /* Dashboard */
 .admin-wrap{max-width:920px;margin:0 auto;padding:2rem 1.25rem 4rem;}
@@ -91,6 +94,34 @@ table.admin-table th{font-size:.74rem;text-transform:uppercase;letter-spacing:.0
   font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);
   border-radius:8px;padding:.6rem .8rem;
 }
+
+.admin-hint{color:var(--ink-soft);font-size:.85rem;margin-bottom:1rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;}
+.count-badge{
+  font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:500;vertical-align:middle;
+  background:var(--teal-pale);color:var(--teal-deep);padding:.15rem .5rem;border-radius:999px;margin-left:.4rem;
+}
+.admin-credentials{
+  background:var(--paper-raised);border:2px solid var(--teal);border-radius:10px;
+  padding:.9rem 1rem;margin-bottom:1.2rem;font-size:.9rem;display:grid;gap:.3rem;
+}
+.admin-credentials code{font-family:'JetBrains Mono',monospace;background:var(--teal-pale);padding:.05rem .4rem;border-radius:4px;user-select:all;}
+.admin-credentials small{color:var(--ink-faint);}
+
+.contact-req{border-bottom:1px solid var(--line);padding:.8rem 0;}
+.contact-req:last-child{border-bottom:none;}
+.contact-req summary{cursor:pointer;font-size:.9rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.contact-req summary .meta{font-size:.74rem;color:var(--ink-faint);}
+.contact-req.is-done summary{color:var(--ink-faint);}
+.contact-req.is-urgent{border-left:3px solid #c0392b;padding-left:.7rem;}
+.contact-req .no-mail{color:#c0392b;}
+.tag.urgent{background:color-mix(in srgb, #c0392b 14%, transparent);color:#c0392b;margin-right:.3rem;}
+.req-fields{display:grid;grid-template-columns:max-content 1fr;gap:.35rem 1rem;margin:.8rem 0;font-size:.88rem;}
+.req-fields dt{color:var(--ink-faint);font-weight:600;}
+.req-fields dd{margin:0;white-space:pre-wrap;word-break:break-word;}
+@media (max-width:520px){.req-fields{grid-template-columns:1fr;}.req-fields dd{margin-bottom:.4rem;}}
+.req-photos{display:flex;gap:.6rem;flex-wrap:wrap;margin:0 0 .9rem;}
+.req-photos img{width:140px;height:140px;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block;background:var(--teal-pale);}
+a.btn-small{text-decoration:none;display:inline-flex;align-items:center;line-height:1.2;}
 
 .btn-small{
   font-size:.78rem;padding:.4rem .8rem;border-radius:999px;border:1px solid var(--teal-line);

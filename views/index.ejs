@@ -3,25 +3,27 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Taubenhilfe Dinslaken</title>
-<meta name="description" content="Bürgerinitiative Taubenhilfe Dinslaken – für ein tierschutzgerechtes Stadttaubenmanagement." />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Taubenprojekt Dinslaken</title>
+<meta name="description" content="Bürgerinitiative Taubenprojekt Dinslaken – für ein tierschutzgerechtes Stadttaubenmanagement." />
+<link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/styles.css">
 </head>
-<body>
+<body data-petition-status="<%= petitionStatus || '' %>" data-contact-status="<%= contactStatus || '' %>">
 
 <div id="progress"></div>
 
 <header>
   <div class="header-inner">
     <div class="wordmark">
-      <a href="#top"><span class="name">Taubenhilfe Dinslaken</span></a>
+      <a href="#top"><span class="name">Taubenprojekt Dinslaken</span></a>
       <span class="tag">Bürgerinitiative · Stadttaubenmanagement</span>
     </div>
     <div class="header-right">
-      <img class="logo-crest" src="/assets/logo.png" alt="Taubenfamilie – Wappen der Taubenhilfe Dinslaken" />
+      <a class="header-mail open-contact" href="mailto:<%= contactEmail %>" aria-label="E-Mail schreiben">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+        <span class="header-mail-text">E-Mail schreiben</span><span class="header-mail-short" aria-hidden="true">E-Mail</span>
+      </a>
+      <img class="logo-crest" src="/assets/logo.png" alt="Taubenfamilie – Wappen der Taubenprojekt Dinslaken" />
       <button class="burger" id="burgerBtn" aria-expanded="false" aria-controls="drawer" aria-label="Menü öffnen">
         <span></span><span></span><span></span>
       </button>
@@ -47,8 +49,8 @@
     <li><a href="#sec-8" class="dlink"><span class="num">08</span>Die Bürgerinitiative</a></li>
     <li><a href="#sec-9" class="dlink"><span class="num">09</span>Forderungen an die Stadt</a></li>
     <li><a href="#sec-10" class="dlink"><span class="num">10</span>Was kann ich tun?</a></li>
-    <li><a href="#sec-12" class="dlink"><span class="num">12</span>FAQ</a></li>
-    <li><a href="#sec-13" class="dlink"><span class="num">13</span>Unsere Quellen</a></li>
+    <li><a href="#sec-12" class="dlink"><span class="num">11</span>FAQ</a></li>
+    <li><a href="#sec-13" class="dlink"><span class="num">12</span>Unsere Quellen</a></li>
     <li><a href="#gaestebuch" class="dlink"><span class="num">→</span>Gästebuch</a></li>
     <li class="contact-item"><a href="#kontakt" class="dlink"><span class="num">→</span>Kontakt</a></li>
   </ul>
@@ -119,22 +121,13 @@
   </section>
 
   <section class="chapter" id="sec-12">
-    <div class="chapter-head"><span class="chapter-num">12</span><h2>Häufige Fragen</h2></div>
+    <div class="chapter-head"><span class="chapter-num">11</span><h2>Häufige Fragen</h2></div>
     <div class="chapter-body"><%- content.sec12_body %></div>
   </section>
 
   <section class="chapter" id="sec-13">
-    <div class="chapter-head"><span class="chapter-num">13</span><h2>Unsere Quellen</h2></div>
+    <div class="chapter-head"><span class="chapter-num">12</span><h2>Unsere Quellen</h2></div>
     <div class="chapter-body"><%- content.sec13_body %></div>
-  </section>
-
-  <section id="kontakt">
-    <span class="eyebrow">Kontakt</span>
-    <h2>Sprich mit uns.</h2>
-    <p><%- content.kontakt_body %></p>
-    <a class="btn-mail" href="mailto:taubenhilfedinslaken@gmail.com">✉ E-Mail schreiben</a>
-    <div class="domain">taubenhilfedinslaken.com</div>
-    <p>Bürgerinitiative Taubenhilfe Dinslaken</p>
   </section>
 
   <section id="gaestebuch">
@@ -165,12 +158,145 @@
     </div>
   </section>
 
+  <section id="kontakt">
+    <span class="eyebrow">Kontakt</span>
+    <h2>Sprich mit uns.</h2>
+    <p><%- content.kontakt_body %></p>
+    <a class="btn-mail open-contact" href="mailto:<%= contactEmail %>">✉ E-Mail schreiben</a>
+    <a class="domain" href="mailto:<%= contactEmail %>"><%= contactEmail %></a>
+    <p>Bürgerinitiative Taubenprojekt Dinslaken</p>
+  </section>
+
 </main>
 
+<div class="modal-backdrop" id="contactBackdrop"></div>
+<div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+  <div class="modal-card modal-card-wide">
+    <button type="button" class="modal-close" id="contactClose" aria-label="Schließen">×</button>
+
+    <div id="contactFormView">
+      <span class="eyebrow">Kontakt</span>
+      <h3 id="contactTitle">Notfall melden</h3>
+      <p class="modal-sub">Mit <span class="req">*</span> markierte Felder sind Pflichtfelder. So kommt jede Meldung gleich aufgebaut bei uns an und wir können schneller helfen.</p>
+      <p class="contact-alt contact-alt-top">Kein Notfall? Dann schreib uns gern eine ganz normale E-Mail an <a href="mailto:<%= contactEmail %>"><%= contactEmail %></a>.</p>
+
+      <% if (contactErrors.length) { %>
+        <div class="modal-error" role="alert">
+          <% contactErrors.forEach(function(e) { %><div><%= e %></div><% }) %>
+        </div>
+      <% } %>
+
+      <form method="POST" action="/kontakt" enctype="multipart/form-data" class="petition-form contact-form">
+        <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <% contactFields.forEach(function(f) {
+             var id = 'kontakt-' + f.name;
+             var val = contactValues[f.name] || '';
+             var req = f.required || !!f.requiredIf;
+             var condAttr = f.requiredIf ? ' data-show-if="' + f.requiredIf.field + '=' + f.requiredIf.value + '"' : '';
+        %>
+          <div class="q<%= f.number ? '' : ' q-sub' %>"<%- condAttr %>>
+            <% if (f.intro) { %><p class="q-intro"><span class="q-num"><%= f.number %>.</span> <%= f.intro %></p><% } %>
+            <div class="q-head">
+              <% if (f.type === 'radio') { %>
+                <span class="q-label" id="<%= id %>-label"><% if (f.number) { %><span class="q-num"><%= f.number %>.</span> <% } %><%= f.label %><% if (req) { %> <span class="req" aria-hidden="true">*</span><% } %></span>
+              <% } else { %>
+                <label for="<%= id %>" class="q-label"><% if (f.number && !f.intro) { %><span class="q-num"><%= f.number %>.</span> <% } %><%= f.label %><% if (req) { %> <span class="req" aria-hidden="true">*</span><% } else if (f.type !== 'file') { %> <span class="q-opt">(freiwillig)</span><% } %></label>
+              <% } %>
+              <% if (f.hint) { %>
+                <button type="button" class="q-hint-btn" aria-expanded="false" aria-controls="<%= id %>-hint" aria-label="Hinweis anzeigen">?</button>
+              <% } %>
+            </div>
+            <% if (f.hint) { %>
+              <div class="q-hint" id="<%= id %>-hint" hidden>
+                <% f.hint.forEach(function(p) { %><p><%= p %></p><% }) %>
+              </div>
+            <% } %>
+
+            <% if (f.type === 'radio') { %>
+              <div class="q-radios" role="radiogroup" aria-labelledby="<%= id %>-label">
+                <% f.options.forEach(function(o) { %>
+                  <label class="q-radio"><input type="radio" name="<%= f.name %>" value="<%= o %>" <%= o === val ? 'checked' : '' %> <%= f.required ? 'required' : '' %>> <%= o %></label>
+                <% }) %>
+              </div>
+            <% } else if (f.type === 'file') { %>
+              <input type="file" id="<%= id %>" name="<%= f.name %>" accept="image/*" multiple data-max-files="<%= f.maxFiles %>">
+              <p class="q-small">Freiwillig · bis zu <%= f.maxFiles %> Fotos (z.B. Taube und Kot)</p>
+              <ul class="q-files" aria-live="polite"></ul>
+              <% (f.help || []).forEach(function(p) { %><p class="q-help"><%= p %></p><% }) %>
+            <% } else if (f.type === 'textarea') { %>
+              <textarea id="<%= id %>" name="<%= f.name %>" rows="4" <%= f.required ? 'required' : '' %> <% if (f.maxlength) { %>maxlength="<%= f.maxlength %>"<% } %>><%= val %></textarea>
+            <% } else { %>
+              <input type="<%= f.type %>" id="<%= id %>" name="<%= f.name %>" value="<%= val %>" <%= f.required ? 'required' : '' %> <% if (f.maxlength) { %>maxlength="<%= f.maxlength %>"<% } %> <% if (f.placeholder) { %>placeholder="<%= f.placeholder %>"<% } %> <% if (f.type === 'email') { %>autocomplete="email"<% } else if (f.type === 'tel') { %>autocomplete="tel"<% } %>>
+            <% } %>
+          </div>
+        <% }) %>
+        <label class="consent">
+          <input type="checkbox" name="einwilligung" value="ja" required>
+          <span>Ich bin einverstanden, dass meine Angaben und Fotos zur Bearbeitung meiner Meldung gespeichert und verarbeitet werden. Mehr dazu in der <a href="/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a>.</span>
+        </label>
+        <button type="submit" class="btn btn-primary">Abschicken</button>
+      </form>
+
+      <p class="contact-alt">Kein Notfall oder lieber eine ganz normale E-Mail? Schreib uns direkt an
+        <a href="mailto:<%= contactEmail %>"><%= contactEmail %></a></p>
+    </div>
+
+    <div id="contactThanksView" class="petition-thanks" hidden>
+      <span class="eyebrow">Danke!</span>
+      <h3>Deine Meldung ist bei uns.</h3>
+      <p class="modal-sub">Wir melden uns so schnell wie möglich bei dir.</p>
+      <button type="button" class="btn btn-primary" id="contactThanksClose">Schließen</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="petitionBackdrop"></div>
+<div class="modal" id="petitionModal" role="dialog" aria-modal="true" aria-labelledby="petitionTitle">
+  <div class="modal-card">
+    <button type="button" class="modal-close" id="petitionClose" aria-label="Schließen">×</button>
+
+    <div id="petitionFormView">
+      <span class="eyebrow">Petition</span>
+      <h3 id="petitionTitle">Ein Taubenhaus für Dinslaken</h3>
+      <p class="modal-sub">Trag dich ein und unterstütze unsere Forderung nach einem betreuten Taubenschlag.</p>
+
+      <% if (petitionStatus === 'fehler') { %>
+        <div class="modal-error">Bitte alle Felder korrekt ausfüllen (gültige E-Mail-Adresse, 5-stellige Postleitzahl) und der Speicherung zustimmen.</div>
+      <% } %>
+
+      <form method="POST" action="/petition" class="petition-form">
+        <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <label for="pet-vorname">Vorname</label>
+        <input type="text" id="pet-vorname" name="vorname" required maxlength="80">
+        <label for="pet-nachname">Nachname</label>
+        <input type="text" id="pet-nachname" name="nachname" required maxlength="80">
+        <label for="pet-email">E-Mail-Adresse</label>
+        <input type="email" id="pet-email" name="email" required maxlength="200">
+        <label for="pet-plz">Postleitzahl</label>
+        <input type="text" id="pet-plz" name="plz" required pattern="\d{5}" inputmode="numeric" maxlength="5" placeholder="z.B. 46535">
+        <label class="consent">
+          <input type="checkbox" name="einwilligung" value="ja" required>
+          <span>Ich bin einverstanden, dass meine Angaben für diese Petition gespeichert werden. Ich kann das jederzeit per E-Mail widerrufen. Mehr in der <a href="/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a>.</span>
+        </label>
+        <button type="submit" class="btn btn-primary">Jetzt unterschreiben</button>
+      </form>
+    </div>
+
+    <div id="petitionThanksView" class="petition-thanks" hidden>
+      <span class="eyebrow">Danke!</span>
+      <h3>Deine Unterschrift ist da.</h3>
+      <p class="modal-sub">Wir haben deine Unterstützung für "Ein Taubenhaus für Dinslaken" erhalten.</p>
+      <button type="button" class="btn btn-primary" id="petitionThanksClose">Schließen</button>
+    </div>
+  </div>
+</div>
+
 <footer>
-  <span>© 2026 Bürgerinitiative Taubenhilfe Dinslaken</span>
+  <span>© 2026 Bürgerinitiative Taubenprojekt Dinslaken</span>
   <span>
     <a href="#top">Nach oben ↑</a> ·
+    <a href="/impressum">Impressum</a> ·
+    <a href="/datenschutz">Datenschutz</a> ·
     <% if (currentUser) { %>
       <a href="/admin">Admin-Bereich</a>
     <% } else { %>
@@ -218,6 +344,8 @@
     updateProgress();
   })();
 </script>
+<script src="/js/petition-modal.js"></script>
+<script src="/js/contact-modal.js"></script>
 
 </body>
 </html>

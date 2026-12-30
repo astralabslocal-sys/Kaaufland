@@ -128,6 +128,30 @@ header{
   flex:none;
 }
 
+/* "E-Mail schreiben" oben im Kopfbereich (öffnet das Kontaktformular) */
+.header-mail{
+  display:inline-flex;align-items:center;gap:.45rem;
+  height:42px;padding:0 1rem;border-radius:999px;
+  background:var(--teal-deep);color:var(--paper);
+  font-weight:600;font-size:.86rem;text-decoration:none;white-space:nowrap;
+  transition:background .15s ease, transform .15s ease;
+}
+.header-mail:hover{background:var(--teal);transform:translateY(-1px);}
+.header-mail-short{display:none;}
+/* Auf schmalen Handys kürzerer Text ("E-Mail"), damit Titel + Logo Platz haben */
+@media (max-width:520px){
+  .header-inner{gap:.6rem;}
+  .header-right{gap:.5rem;}
+  .header-mail{padding:0 .8rem;font-size:.82rem;}
+  .header-mail-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  .header-mail-short{display:inline;}
+}
+/* Sehr schmale Geräte: nur noch das Briefsymbol */
+@media (max-width:350px){
+  .header-mail{width:42px;padding:0;justify-content:center;}
+  .header-mail-short{display:none;}
+}
+
 /* Burger-Button */
 .burger{
   width:42px;height:42px;border-radius:50%;
@@ -364,8 +388,15 @@ section{scroll-margin-top:76px;}
 #kontakt .btn-mail:hover{transform:translateY(-2px);}
 #kontakt .domain{
   font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:600;
-  display:inline-block;margin:1rem 0 .2rem;color:color-mix(in srgb, var(--paper) 82%, transparent);
+  display:block;margin:1rem 0 .2rem;color:color-mix(in srgb, var(--paper) 82%, transparent);
 }
+
+#kontakt a.domain{text-decoration:none;word-break:break-all;}
+#kontakt a.domain:hover{text-decoration:underline;}
+.contact-alt{margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--line);
+  font-size:.9rem;color:var(--ink-soft);}
+.contact-alt a{font-weight:600;overflow-wrap:anywhere;}
+.contact-alt-top{margin:-.4rem 0 1.2rem;padding:.7rem .9rem;border:1px solid var(--line);border-radius:10px;background:var(--paper-raised);}
 
 /* ---------- Gästebuch ---------- */
 #gaestebuch{padding:2.6rem 0;border-top:1px solid var(--line);}
@@ -396,6 +427,119 @@ section{scroll-margin-top:76px;}
 .guestbook-meta strong{font-family:'Public Sans',sans-serif;color:var(--teal-deep);font-size:.85rem;}
 .guestbook-item p{color:var(--ink);font-size:.95rem;white-space:pre-wrap;margin:0;}
 .guestbook-empty{color:var(--ink-faint);font-style:italic;}
+
+/* ---------- Petitions-Fenster ---------- */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(20,26,27,.5);
+  opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:65;
+}
+.modal-backdrop.open{opacity:1;pointer-events:auto;}
+.modal{
+  position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  padding:1.25rem;z-index:66;
+  opacity:0;pointer-events:none;transition:opacity .2s ease;
+}
+.modal.open{opacity:1;pointer-events:auto;}
+.modal-card{
+  position:relative;width:100%;max-width:420px;max-height:88vh;overflow-y:auto;
+  background:var(--paper-raised);border:1px solid var(--line);border-radius:16px;
+  box-shadow:var(--shadow);padding:2rem 1.6rem 1.8rem;
+}
+.modal-card .eyebrow{color:var(--teal-deep);}
+.modal-card h3{font-size:1.25rem;margin:.3rem 0 .4rem;}
+.modal-sub{color:var(--ink-soft);font-size:.9rem;margin-bottom:1.2rem;}
+.modal-close{
+  position:absolute;top:.9rem;right:.9rem;
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--teal-line);
+  background:transparent;cursor:pointer;color:var(--ink);font-size:1.1rem;line-height:1;
+}
+.modal-close:hover{border-color:var(--teal);}
+.modal-error{
+  background:color-mix(in srgb, #c0392b 12%, transparent);
+  color:#c0392b;border-radius:8px;padding:.6rem .8rem;font-size:.85rem;margin-bottom:1rem;
+}
+.petition-form{display:grid;gap:.7rem;}
+.petition-form .hp-field{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;}
+.petition-form label{font-size:.82rem;font-weight:600;margin-top:.2rem;}
+.petition-form input{
+  font:inherit;color:var(--ink);background:var(--paper);
+  border:1px solid var(--line);border-radius:8px;padding:.65rem .8rem;
+}
+.petition-form input:focus{border-color:var(--teal);}
+.petition-form button{margin-top:.6rem;justify-content:center;}
+
+/* Kontaktformular (nutzt die Fenster- und Formular-Stile der Petition) */
+.modal-card-wide{max-width:520px;}
+.contact-form textarea{
+  font:inherit;color:var(--ink);background:var(--paper);
+  border:1px solid var(--line);border-radius:8px;padding:.65rem .8rem;width:100%;
+  resize:vertical;min-height:6rem;
+}
+.contact-form textarea:focus{border-color:var(--teal);}
+.req{color:var(--teal-deep);}
+
+/* Nummerierte Fragen der Notfallmeldung */
+.contact-form{gap:0;}
+.contact-form .q{display:grid;gap:.45rem;padding:.9rem 0;border-top:1px solid var(--line);}
+.contact-form .q:first-of-type{border-top:none;padding-top:.2rem;}
+.contact-form .q[hidden]{display:none;}
+.contact-form .q-sub{border-top:none;padding-top:0;}
+.contact-form .q-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem;}
+.contact-form .q-label{font-size:.88rem;font-weight:600;color:var(--ink);line-height:1.4;margin:0;}
+.contact-form .q-num{color:var(--teal-deep);font-family:'JetBrains Mono',monospace;font-size:.8rem;}
+.contact-form .q-opt{font-weight:400;color:var(--ink-faint);}
+.contact-form .q-intro{font-size:.88rem;font-weight:600;color:var(--ink);margin:0 0 .2rem;line-height:1.4;}
+.contact-form .q-hint-btn{
+  flex:none;width:1.75rem;height:1.75rem;border-radius:50%;padding:0;margin:0;
+  border:1px solid var(--teal-line);background:var(--teal-pale);color:var(--teal-deep);
+  font-weight:700;font-size:.9rem;line-height:1;cursor:pointer;justify-content:center;
+}
+.contact-form .q-hint-btn[aria-expanded="true"]{background:var(--teal-deep);color:var(--paper);}
+.contact-form .q-hint{
+  background:var(--teal-pale);border-left:3px solid var(--teal-deep);border-radius:6px;
+  padding:.7rem .85rem;font-size:.84rem;color:var(--ink);
+}
+.contact-form .q-hint p{margin:0 0 .55em;}
+.contact-form .q-hint p:last-child{margin-bottom:0;}
+.contact-form .q-radios{display:flex;gap:.6rem;flex-wrap:wrap;}
+.petition-form .q-radio{
+  display:inline-flex;align-items:center;gap:.45rem;margin:0;cursor:pointer;
+  font-size:.9rem;font-weight:500;
+  border:1px solid var(--line);border-radius:999px;padding:.45rem .95rem;background:var(--paper);
+}
+.petition-form .q-radio:has(input:checked){border-color:var(--teal-deep);background:var(--teal-pale);}
+.petition-form .q-radio input{width:1rem;height:1rem;padding:0;margin:0;accent-color:var(--teal-deep);}
+.petition-form input[type=file]{padding:.55rem;font-size:.85rem;background:var(--paper);}
+.contact-form .q-small{font-size:.78rem;color:var(--ink-faint);margin:0;}
+.contact-form .q-help{font-size:.82rem;color:var(--ink-soft);margin:0;}
+.contact-form .q-files{list-style:none;margin:0;padding:0;font-size:.8rem;color:var(--teal-deep);}
+.contact-form .q-files:empty{display:none;}
+.contact-form .q-files-warn{color:#c0392b;}
+.contact-form button[type=submit]{margin-top:1rem;}
+.modal-error div + div{margin-top:.25rem;}
+
+/* Einwilligungs-Häkchen (Petition + Kontakt) */
+.petition-form label.consent{
+  display:flex;gap:.6rem;align-items:flex-start;
+  font-weight:400;font-size:.8rem;color:var(--ink-soft);margin-top:.5rem;line-height:1.45;
+}
+.petition-form label.consent input{margin-top:.2rem;flex:none;width:1rem;height:1rem;accent-color:var(--teal-deep);padding:0;}
+.petition-form label.consent a{color:var(--teal-deep);}
+body.modal-open{overflow:hidden;}
+
+/* ---------- Impressum / Datenschutz ---------- */
+main.legal{padding:2.4rem 1.25rem 3rem;}
+main.legal h1{font-size:clamp(1.7rem,4vw,2.2rem);margin:.8rem 0 1.4rem;}
+.legal-back{font-size:.85rem;color:var(--teal-deep);text-decoration:none;}
+.legal-body{color:var(--ink-soft);}
+.legal-body h2{font-size:1.1rem;color:var(--ink);margin:1.6rem 0 .4rem;}
+.legal-body a{color:var(--teal-deep);}
+.legal-todo{
+  background:color-mix(in srgb, #c0392b 10%, transparent);color:#a33224;
+  border-radius:8px;padding:.7rem .9rem;font-size:.88rem;
+}
+.petition-thanks{text-align:center;padding:.6rem 0 .2rem;}
+.petition-thanks button{width:100%;justify-content:center;margin-top:.8rem;}
 
 /* ---------- Footer ---------- */
 footer{

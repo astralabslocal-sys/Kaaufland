@@ -314,6 +314,54 @@ const DEFAULT_CONTENT = {
   `.trim(),
 
   kontakt_body: `Egal ob Unterschrift, Mitgliedschaft oder Mithilfe vor Ort – wir freuen uns, von dir zu hören.`,
+
+  // Rechtstexte. Die Teile in [ECKIGEN KLAMMERN] MÜSSEN vor dem Livegang durch
+  // die echten Angaben ersetzt werden (Admin-Bereich -> Texte bearbeiten).
+  // Vorlage, keine Rechtsberatung.
+  impressum_body: `
+      <p class="legal-todo">Bitte die Angaben in [eckigen Klammern] im Admin-Bereich durch die echten Daten ersetzen und diesen Hinweis-Absatz löschen.</p>
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <p>Bürgerinitiative Taubenprojekt Dinslaken<br>
+      vertreten durch: [VOR- UND NACHNAME DER VERANTWORTLICHEN PERSON]<br>
+      [STRASSE UND HAUSNUMMER]<br>
+      [PLZ] Dinslaken</p>
+      <h2>Kontakt</h2>
+      <p>E-Mail: taubenprojektdinslaken@gmail.com<br>
+      Telefon: [TELEFONNUMMER, optional]</p>
+      <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+      <p>[VOR- UND NACHNAME]<br>
+      [ANSCHRIFT WIE OBEN]</p>
+      <h2>Haftung für Inhalte und Links</h2>
+      <p>Die Inhalte dieser Seite wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Für Inhalte verlinkter externer Seiten sind ausschließlich deren Betreiber verantwortlich.</p>
+      <h2>Gästebuch</h2>
+      <p>Einträge im Gästebuch geben die Meinung der jeweiligen Verfasser wieder. Rechtswidrige Einträge entfernen wir, sobald wir davon Kenntnis erhalten.</p>
+  `.trim(),
+
+  datenschutz_body: `
+      <p class="legal-todo">Vorlage – bitte die Angaben in [eckigen Klammern] ersetzen, den Text prüfen (am besten fachkundig) und danach diesen Hinweis-Absatz löschen.</p>
+      <h2>1. Verantwortlicher</h2>
+      <p>Bürgerinitiative Taubenprojekt Dinslaken, vertreten durch [VOR- UND NACHNAME], [ANSCHRIFT], E-Mail: taubenprojektdinslaken@gmail.com</p>
+
+      <h2>2. Hosting und Server-Protokolle</h2>
+      <p>Diese Website wird bei Railway Corporation (USA) betrieben. Beim Aufruf der Seite verarbeitet der Server technisch notwendige Daten (z.B. IP-Adresse, Zeitpunkt, aufgerufene Seite, Browser-Typ), um die Seite auszuliefern und vor Missbrauch zu schützen (Art. 6 Abs. 1 lit. f DSGVO). Die Übermittlung in die USA erfolgt auf Grundlage von [EU-Standardvertragsklauseln bzw. EU-US Data Privacy Framework – beim Anbieter prüfen]. Schriftarten werden von unserem eigenen Server geladen, es findet keine Verbindung zu Google Fonts statt.</p>
+
+      <h2>3. Cookies</h2>
+      <p>Für normale Besucher setzt diese Seite keine Cookies. Nur beim Team-Login wird ein technisch notwendiges Sitzungs-Cookie gesetzt, damit man eingeloggt bleibt (§ 25 Abs. 2 TDDDG). Es gibt keine Analyse- oder Werbe-Cookies und kein Tracking.</p>
+
+      <h2>4. Kontaktformular / Notfallmeldung</h2>
+      <p>Wenn du uns über das Kontaktformular einen Notfall meldest, speichern wir deine Angaben (Art des Notfalls, Fundadresse, Fundzeitpunkt, Angaben zur Sicherung, E-Mail-Adresse, freiwillig Handynummer und weitere Hinweise) sowie hochgeladene Fotos, um die Meldung zu bearbeiten und dir zu antworten (Art. 6 Abs. 1 lit. b und f DSGVO). Bitte lade nur Fotos der Taube bzw. des Kots hoch und achte darauf, dass keine Personen oder Kennzeichen erkennbar sind. Die Anfrage wird zusätzlich per E-Mail an unser Postfach bei Google (Gmail) weitergeleitet. Wir löschen Anfragen, sobald sie erledigt sind und keine Aufbewahrungspflicht besteht, spätestens nach [12 MONATEN].</p>
+
+      <h2>5. Petition „Ein Taubenhaus für Dinslaken“</h2>
+      <p>Für die Unterschrift speichern wir Vorname, Nachname, E-Mail-Adresse und Postleitzahl auf Grundlage deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Die Postleitzahl dient dazu, gegenüber der Stadt zu zeigen, dass die Unterstützer aus der Region kommen. Die Daten werden nur für diese Petition genutzt und nicht an Dritte verkauft. Bei Übergabe an die Stadt geben wir [nur die Anzahl / Namen und Postleitzahl – bitte festlegen] weiter. Du kannst deine Einwilligung jederzeit per E-Mail widerrufen; dann löschen wir deine Unterschrift.</p>
+
+      <h2>6. Gästebuch</h2>
+      <p>Einträge im Gästebuch (Name optional, Nachricht) werden öffentlich angezeigt und gespeichert, bis sie gelöscht werden (Art. 6 Abs. 1 lit. a DSGVO). Zum Schutz vor Spam wird die IP-Adresse kurzzeitig im Arbeitsspeicher gehalten, aber nicht dauerhaft gespeichert.</p>
+
+      <h2>7. Deine Rechte</h2>
+      <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie auf Widerruf erteilter Einwilligungen. Schreib uns dazu einfach eine E-Mail. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, z.B. bei der Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW).</p>
+
+      <p>Stand: [MONAT JAHR]</p>
+  `.trim(),
 };
 
 const CONTENT_LABELS = {
@@ -328,9 +376,11 @@ const CONTENT_LABELS = {
   sec8_body: '08 – Die Bürgerinitiative',
   sec9_body: '09 – Forderungen an die Stadt',
   sec10_body: '10 – Was kann ich tun?',
-  sec12_body: '12 – FAQ',
-  sec13_body: '13 – Unsere Quellen',
+  sec12_body: '11 – FAQ',
+  sec13_body: '12 – Unsere Quellen',
   kontakt_body: 'Kontakt – Einleitungstext',
+  impressum_body: 'Impressum',
+  datenschutz_body: 'Datenschutzerklärung',
 };
 
 async function initSchema() {
@@ -369,6 +419,27 @@ async function initSchema() {
       last_name TEXT NOT NULL,
       email TEXT UNIQUE NOT NULL,
       plz TEXT NOT NULL,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    );
+
+    CREATE TABLE IF NOT EXISTS contact_requests (
+      id SERIAL PRIMARY KEY,
+      summary TEXT NOT NULL,
+      email TEXT NOT NULL,
+      data TEXT NOT NULL,
+      mail_sent BOOLEAN NOT NULL DEFAULT false,
+      done BOOLEAN NOT NULL DEFAULT false,
+      done_by INTEGER REFERENCES users(id),
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    );
+
+    CREATE TABLE IF NOT EXISTS contact_photos (
+      id SERIAL PRIMARY KEY,
+      request_id INTEGER NOT NULL REFERENCES contact_requests(id),
+      filename TEXT NOT NULL,
+      mime TEXT NOT NULL,
+      size INTEGER NOT NULL,
+      data_base64 TEXT NOT NULL,
       created_at TIMESTAMPTZ NOT NULL DEFAULT now()
     );
   `);

@@ -2,6 +2,8 @@
 // Erfordert GMAIL_USER + GMAIL_APP_PASSWORD (App-Passwort, kein normales Passwort).
 'use strict';
 
+const { CONTACT_EMAIL } = require('./contact-fields');
+
 const nodemailer = require('nodemailer');
 
 function getTransporter() {
@@ -37,13 +39,13 @@ async function sendWelcomeEmail({ to, name, email, password, loginUrl }) {
   }
 
   await transporter.sendMail({
-    from: `"Taubenhilfe Dinslaken" <${process.env.GMAIL_USER}>`,
+    from: `"Taubenprojekt Dinslaken" <${process.env.GMAIL_USER}>`,
     to,
-    subject: 'Dein Zugang zur Taubenhilfe-Dinslaken-Website',
+    subject: 'Dein Zugang zur Taubenprojekt-Dinslaken-Website',
     text: [
       `Hallo ${name},`,
       '',
-      'du hast einen Zugang zur Verwaltung der Taubenhilfe-Dinslaken-Website bekommen.',
+      'du hast einen Zugang zur Verwaltung der Taubenprojekt-Dinslaken-Website bekommen.',
       '',
       `Login-Seite: ${loginUrl}`,
       `E-Mail: ${email}`,
@@ -52,7 +54,7 @@ async function sendWelcomeEmail({ to, name, email, password, loginUrl }) {
       'Beim ersten Login musst du dein Passwort ändern.',
       '',
       'Viele Grüße',
-      'Taubenhilfe Dinslaken',
+      'Taubenprojekt Dinslaken',
     ].join('\n'),
   });
 }
@@ -66,13 +68,13 @@ async function sendPasswordResetEmail({ to, name, email, password, loginUrl }) {
   }
 
   await transporter.sendMail({
-    from: `"Taubenhilfe Dinslaken" <${process.env.GMAIL_USER}>`,
+    from: `"Taubenprojekt Dinslaken" <${process.env.GMAIL_USER}>`,
     to,
     subject: 'Dein Passwort wurde zurückgesetzt',
     text: [
       `Hallo ${name},`,
       '',
-      'dein Passwort für die Verwaltung der Taubenhilfe-Dinslaken-Website wurde zurückgesetzt.',
+      'dein Passwort für die Verwaltung der Taubenprojekt-Dinslaken-Website wurde zurückgesetzt.',
       '',
       `Login-Seite: ${loginUrl}`,
       `E-Mail: ${email}`,
@@ -81,7 +83,7 @@ async function sendPasswordResetEmail({ to, name, email, password, loginUrl }) {
       'Beim nächsten Login musst du dir ein eigenes Passwort vergeben.',
       '',
       'Viele Grüße',
-      'Taubenhilfe Dinslaken',
+      'Taubenprojekt Dinslaken',
     ].join('\n'),
   });
 }
@@ -98,8 +100,8 @@ async function sendPetitionNotification({ firstName, lastName, email, plz }) {
   }
 
   await transporter.sendMail({
-    from: `"Taubenhilfe Dinslaken – Website" <${process.env.GMAIL_USER}>`,
-    to: process.env.GMAIL_USER,
+    from: `"Taubenprojekt Dinslaken – Website" <${process.env.GMAIL_USER}>`,
+    to: CONTACT_EMAIL,
     subject: 'Neue Unterschrift: Ein Taubenhaus für Dinslaken',
     text: [
       'Jemand hat gerade die Petition "Ein Taubenhaus für Dinslaken" unterschrieben:',
@@ -111,4 +113,43 @@ async function sendPetitionNotification({ firstName, lastName, email, plz }) {
   });
 }
 
-module.exports = { sendWelcomeEmail, sendPasswordResetEmail, sendPetitionNotification };
+// Kontaktanfrage aus dem "E-Mail schreiben"-Fenster an das Vereins-Postfach.
+// Immer gleich aufgebaut (Reihenfolge = CONTACT_FIELDS), damit Anfragen
+// einfach zu sortieren sind. "Antworten" im Postfach geht direkt an die
+// anfragende Person (replyTo).
+// fields: [{ label, value }], in Formular-Reihenfolge.
+// attachments: [{ filename, content (Buffer), contentType }] - Fotos (optional).
+// note: optionaler Zusatzhinweis am Ende (z.B. "Fotos nur im Admin-Bereich").
+async function sendContactRequest({ id, subject, replyTo, fields, attachments, note }) {
+  const transporter = getTransporter();
+  if (!transporter) {
+    const err = new Error('E-Mail-Versand ist nicht konfiguriert (GMAIL_USER/GMAIL_APP_PASSWORD fehlen).');
+    err.code = 'MAIL_NOT_CONFIGURED';
+    throw err;
+  }
+
+  const lines = [
+    `Neue Notfallmeldung über die Website (Nr. ${id}):`,
+    '',
+  ];
+  for (const f of fields) {
+    // Mehrzeilige Werte (Nachricht) eingerückt, damit die Struktur lesbar bleibt.
+    const value = String(f.value).includes('\n')
+      ? '\n  ' + String(f.value).split('\n').join('\n  ')
+      : f.value;
+    lines.push(`${f.label}: ${value}`);
+  }
+  if (note) lines.push('', note);
+  lines.push('', 'Antworten auf diese E-Mail gehen direkt an die meldende Person.');
+
+  await transporter.sendMail({
+    from: `"Taubenprojekt Dinslaken – Website" <${process.env.GMAIL_USER}>`,
+    to: CONTACT_EMAIL,
+    replyTo,
+    subject,
+    text: lines.join('\n'),
+    attachments: attachments || [],
+  });
+}
+
+module.exports = { sendWelcomeEmail, sendPasswordResetEmail, sendPetitionNotification, sendContactRequest };

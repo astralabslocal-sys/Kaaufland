@@ -29,6 +29,35 @@ function canManageUsers(role) {
   return role === 'owner';
 }
 
+// Passwort einer anderen Person zurücksetzen. Grundsätzlich Admin + Owner -
+// aber niemand darf damit ein gleich- oder höherrangiges Konto übernehmen:
+// Der Owner darf alle zurücksetzen, ein Admin nur Supporter und Teamler.
+// (Sonst könnte ein Admin das Owner-Passwort zurücksetzen und sich, wenn kein
+// Mailversand eingerichtet ist, das neue Passwort selbst anzeigen lassen.)
+function canResetPasswordOf(actorRole, targetRole) {
+  if (!canCreateUsers(actorRole)) return false;
+  if (actorRole === 'owner') return true;
+  return targetRole === 'supporter' || targetRole === 'teamler';
+}
+
+// Kontaktanfragen (aus dem "E-Mail schreiben"-Fenster) ansehen und als
+// erledigt markieren: jeder eingeloggte Mitarbeiter (Notfälle sollen
+// schnell bei irgendwem im Team ankommen).
+function canViewContactRequests(role) {
+  return isStaff(role);
+}
+
+// Kontaktanfragen endgültig löschen: Owner + Admin.
+function canDeleteContactRequests(role) {
+  return role === 'owner' || role === 'admin';
+}
+
+// Petitions-Unterschriften ansehen, exportieren und löschen (z.B. auf Wunsch
+// einer unterschreibenden Person, DSGVO): Owner + Admin.
+function canViewSignatures(role) {
+  return role === 'owner' || role === 'admin';
+}
+
 module.exports = {
   STAFF_ROLES,
   isStaff,
@@ -36,4 +65,8 @@ module.exports = {
   canModerateMessages,
   canCreateUsers,
   canManageUsers,
+  canResetPasswordOf,
+  canViewContactRequests,
+  canDeleteContactRequests,
+  canViewSignatures,
 };
